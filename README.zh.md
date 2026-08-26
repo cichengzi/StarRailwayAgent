@@ -1,10 +1,18 @@
-# DeepSeek Harness
+# 星穹列车 · Star Rail Agent
 
 [English](README.md) | 中文
 
-DeepSeek Harness（`dsh`）是由 [DeepSeek AI](https://deepseek.com) 开发的开源 agent harness（智能体框架）。
+本仓库是 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 源码，并在插件层扩展了崩坏：星穹铁道风格。
 
-它采用**一切皆插件**的架构，并由 [Cordis](https://github.com/cordiverse/cordis) 驱动，其设计参见论文 [_A Programming Paradigm for Spatiotemporal Composability_](https://github.com/cordiverse/paper)。
+徽标与列车组语气是原创的。角色背景使用 Fandom wiki 上的官方立绘热链（默认卡芙卡），版权归 HoYoverse，仅作本机皮肤背景。
+
+底层 harness（`dsh`）是由 [DeepSeek AI](https://deepseek.com) 开发的开源 agent harness（智能体框架）。它采用**一切皆插件**的架构，并由 [Cordis](https://github.com/cordiverse/cordis) 驱动，其设计参见论文 [_A Programming Paradigm for Spatiotemporal Composability_](https://github.com/cordiverse/paper)。
+
+## 星穹列车皮肤
+
+- **Web 皮肤** [`packages/client/ui-star-rail`](packages/client/ui-star-rail/README.zh.md)：星穹列车字标、四角星徽标、深蓝玻璃 token、角色立绘背景，以及标签页标题「星穹列车 · Star Rail Agent」。点击右下铭牌可切换流萤、黄泉、黑天鹅、银狼。
+- **默认人格**：标准 Agent 预设把用户称作「开拓者」，语气克制、带一点旅途感，但工程纪律不变。
+- **官方品牌关闭**：`ui-brand-official` 仍保留在组成里，但 `disabled: true`，避免和星穹铁道品牌抢同一个 `single` slot。
 
 ## 开发者预览
 
@@ -16,7 +24,7 @@ DeepSeek Harness 目前处于 _开发者预览_ 阶段，正在快速迭代。**
 
 ### 通过 `npm` 运行
 
-安装 `Node.js`，然后运行：
+本皮肤不在 npm 上。已发布的 `@deepseek-ai/dsh` 包是上游 DeepSeek Harness，不含本仓库的插件。
 
 ```sh
 npx @deepseek-ai/dsh web
@@ -28,17 +36,27 @@ npx @deepseek-ai/dsh web
 
 ### 从源码运行
 
-如需从仓库源码运行：
+需要 Node.js 22.19+（或 24+）和 pnpm。配置 `DEEPSEEK_API_KEY`（或按上游文档写入 `$DSH_HOME`）。
 
 ```sh
-git clone https://github.com/deepseek-ai/deepseek-harness.git
-cd deepseek-harness
+git clone https://github.com/cichengzi/StarRailwayAgent.git
+cd StarRailwayAgent
 pnpm install
 pnpm run build
 pnpm dsh web
 ```
 
-`pnpm run build` 会准备仓库产物。`pnpm dsh web` 会直接使用这些已构建产物，不会重新构建。
+`pnpm run build` 会准备仓库产物。`pnpm dsh web` 会直接使用这些已构建产物，不会重新构建。界面在 `http://127.0.0.1:3080`。客户端插件热重载请再运行 `pnpm run dev:web`。
+
+## 恢复官方外观
+
+在 `packages/bundle/web-app/cordis.patch.yml` 中：
+
+1. 去掉 `ui-brand-official` 的 `disabled: true`
+2. 给 `ui-star-rail` 加上 `disabled: true`（或删除该行）
+3. 把标准预设里的 persona 改回原句
+
+然后重新 `pnpm run build` 并启动 `pnpm dsh web`。
 
 ## 社区与支持
 
