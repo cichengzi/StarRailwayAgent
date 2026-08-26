@@ -74,6 +74,7 @@
   position: relative;
   z-index: 1;
   display: flex;
+  min-width: 0;
   width: 800px;
   height: min(800px, calc(100vh - 48px));
   max-width: calc(100vw - 48px);
@@ -223,4 +224,49 @@
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* Narrow overlay (Cursor side browser, split windows, mobile): the 188px
+   nav rail would leave a ~150px content column, wrapping every label onto
+   one word and stacking header actions over the close control. Stack the
+   nav as a wrapping row so the content column keeps the overlay width. */
+@media (max-width: 720px) {
+  .panel {
+    flex-direction: column;
+    width: calc(100vw - 24px);
+    height: min(800px, calc(100vh - 24px));
+    max-width: none;
+  }
+
+  .nav {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 12px 0;
+  }
+
+  .navTitle {
+    flex: none;
+    padding: 0 4px;
+  }
+
+  .navList {
+    flex: 1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .navCell {
+    height: 36px;
+    padding: 6px 10px;
+  }
+
+  .header {
+    height: auto;
+    min-height: 44px;
+    flex-wrap: wrap;
+    padding: 12px 14px 8px 10px;
+  }
 }

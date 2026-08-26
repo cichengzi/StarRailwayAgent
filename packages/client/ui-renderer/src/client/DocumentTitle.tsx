@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-const DEFAULT_CLIENT_TITLE = 'DSH Local Build'
+const DEFAULT_CLIENT_TITLE = '星穹列车 · Star Rail Agent'
 
 /** Props for the browser title projection. */
 export interface DocumentTitleProps {

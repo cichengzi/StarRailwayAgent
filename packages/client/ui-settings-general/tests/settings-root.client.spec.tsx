@@ -98,6 +98,14 @@ describe('SettingsRoot trigger', () => {
 })
 
 describe('SettingsPanel chrome seats', () => {
+  it('portals the overlay to document.body, not the sidebar trigger tree', () => {
+    const { view } = mount()
+    openPanel()
+    const dialog = screen.getByRole('dialog')
+    expect(dialog.parentElement?.parentElement).toBe(document.body)
+    expect(view.container.querySelector('[role="dialog"]')).toBeNull()
+  })
+
   it('names the dialog via aria-labelledby pointing at the header seat node', () => {
     mount()
     openPanel()
